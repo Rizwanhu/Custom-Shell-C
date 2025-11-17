@@ -1,0 +1,15 @@
+Autocompletion for built-in commands
+
+Autocompletion for executables in the system PATH
+
+Autocompletion for filesystem paths
+
+UI behavior:
+
+When one match exists → auto-complete
+
+When many matches exist → list them
+
+
+AI INTEGRATION USING GEIMNI API KEY 
+
