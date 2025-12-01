@@ -1,6 +1,8 @@
 #ifndef SHELL_H
 #define SHELL_H
 
+#define _POSIX_C_SOURCE 200809L
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -67,7 +69,7 @@ char **parse_with_quotes(char *input, int *argc);
 int execute_command(char **args, int argc);
 int execute_builtin(char **args, int argc);
 int execute_external(char **args, int argc);
-int execute_pipeline(char **commands, int num_commands);
+int execute_pipeline(char ***commands, int num_commands);
 int execute_with_redirection(command_t *cmd);
 
 // Built-in commands

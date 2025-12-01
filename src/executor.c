@@ -97,6 +97,7 @@ int execute_builtin(char **args, int argc) {
 }
 
 int execute_external(char **args, int argc) {
+    (void)argc;
     pid_t pid = fork();
     
     if (pid == 0) {
@@ -131,7 +132,7 @@ int execute_external(char **args, int argc) {
     }
 }
 
-int execute_pipeline(char **commands, int num_commands) {
+int execute_pipeline(char ***commands, int num_commands) {
     int pipes[num_commands - 1][2];
     pid_t pids[num_commands];
     
