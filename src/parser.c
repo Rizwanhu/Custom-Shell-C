@@ -1,5 +1,19 @@
 #include "../include/shell.h"
 
+// Local helper to duplicate strings without relying on non-standard strdup
+static char *copy_string(const char *src) {
+    if (!src) {
+        return NULL;
+    }
+    size_t len = strlen(src) + 1;
+    char *dest = (char *)malloc(len);
+    if (!dest) {
+        return NULL;
+    }
+    memcpy(dest, src, len);
+    return dest;
+}
+
 char **parse_with_quotes(char *input, int *argc) {
     char **args = (char **)malloc(MAX_ARGS * sizeof(char *));
     if (!args) {
@@ -65,8 +79,12 @@ char **parse_with_quotes(char *input, int *argc) {
         if (!in_quotes && (c == ' ' || c == '\t')) {
             if (arg_pos > 0) {
                 current_arg[arg_pos] = '\0';
-                args[*argc] = (char *)malloc((strlen(current_arg) + 1) * sizeof(char));
-                strcpy(args[*argc], current_arg);
+                args[*argc] = copy_string(current_arg);
+                if (!args[*argc]) {
+                    free(current_arg);
+                    free_args(args, *argc);
+                    return NULL;
+                }
                 (*argc)++;
                 arg_pos = 0;
             }
@@ -81,8 +99,12 @@ char **parse_with_quotes(char *input, int *argc) {
     // Add last argument
     if (arg_pos > 0) {
         current_arg[arg_pos] = '\0';
-        args[*argc] = (char *)malloc((strlen(current_arg) + 1) * sizeof(char));
-        strcpy(args[*argc], current_arg);
+        args[*argc] = copy_string(current_arg);
+        if (!args[*argc]) {
+            free(current_arg);
+            free_args(args, *argc);
+            return NULL;
+        }
         (*argc)++;
     }
     
@@ -147,25 +169,25 @@ command_t *parse_redirection(char **args, int argc) {
     for (int i = 0; i < argc; i++) {
         if (strcmp(args[i], "<") == 0) {
             if (i + 1 < argc) {
-                cmd->input_file = strdup(args[i + 1]);
+                cmd->input_file = copy_string(args[i + 1]);
                 i++;
             }
         } else if (strcmp(args[i], ">") == 0) {
             if (i + 1 < argc) {
-                cmd->output_file = strdup(args[i + 1]);
+                cmd->output_file = copy_string(args[i + 1]);
                 cmd->append_mode = 0;
                 i++;
             }
         } else if (strcmp(args[i], ">>") == 0) {
             if (i + 1 < argc) {
-                cmd->output_file = strdup(args[i + 1]);
+                cmd->output_file = copy_string(args[i + 1]);
                 cmd->append_mode = 1;
                 i++;
             }
         } else if (strcmp(args[i], "&") == 0) {
             cmd->background = 1;
         } else {
-            cmd->args[cmd->argc] = strdup(args[i]);
+            cmd->args[cmd->argc] = copy_string(args[i]);
             cmd->argc++;
         }
     }

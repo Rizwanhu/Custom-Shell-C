@@ -7,6 +7,7 @@ void setup_signal_handlers(void) {
 }
 
 void sigint_handler(int sig) {
+    (void)sig;
     // Ignore SIGINT in shell itself
     // It will be handled by foreground process group
     printf("\n");
@@ -14,12 +15,14 @@ void sigint_handler(int sig) {
 }
 
 void sigtstp_handler(int sig) {
+    (void)sig;
     // Ignore SIGTSTP in shell itself
     printf("\n");
     fflush(stdout);
 }
 
 void sigchld_handler(int sig) {
+    (void)sig;
     // Reap zombie processes
     pid_t pid;
     int status;

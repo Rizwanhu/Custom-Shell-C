@@ -22,6 +22,8 @@ int builtin_cd(char **args, int argc) {
 }
 
 int builtin_pwd(char **args, int argc) {
+    (void)args;
+    (void)argc;
     char cwd[1024];
     if (getcwd(cwd, sizeof(cwd)) != NULL) {
         printf("%s\n", cwd);
@@ -158,6 +160,8 @@ int builtin_exit(char **args, int argc) {
 }
 
 int builtin_jobs(char **args, int argc) {
+    (void)args;
+    (void)argc;
     update_jobs();
     print_jobs();
     return 0;
@@ -210,6 +214,8 @@ int builtin_bg(char **args, int argc) {
 }
 
 int builtin_history(char **args, int argc) {
+    (void)args;
+    (void)argc;
     print_history();
     return 0;
 }
